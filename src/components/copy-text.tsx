@@ -20,12 +20,12 @@ export default function CopyText({ text, followCursor = false, className = "" }:
     const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (!followCursor) return;
         const rect = e.currentTarget.parentElement!.getBoundingClientRect();
-        setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+        setCursor({ x: e.clientX - rect.left, y: 0 });
     };
 
     const tooltipStyle: React.CSSProperties = followCursor
-        ? { left: cursor.x + 12, top: cursor.y - 28, bottom: "auto", margin: 0, transform: "none", pointerEvents: "none" }
-        : { bottom: "55%", left: -8, transform: "none" };
+        ? { left: cursor.x, bottom: "95%", margin: 0, paddingBottom: 0, transform: "translateX(-50%)", pointerEvents: "none" }
+        : { bottom: "100%", margin: 0, paddingBottom: 0, left: -8, transform: "none" };
 
     return (
         <div className="relative w-fit">

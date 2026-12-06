@@ -1,5 +1,6 @@
 import "./about.css";
 import CopyText from "../components/copy-text";
+import ArrowLink from "../components/arrow-link";
 import { useRef } from "react";
 import { useTagCursor } from "../components/hover-tag";
 
@@ -107,16 +108,11 @@ export default function About() {
           <div className="flex flex-wrap gap-x-[0.75rem] gap-y-[0.25rem] mt-[0.75rem]">
             <CopyText text="rebecca.choi05@gmail.com" followCursor className="gray" />
             <p className="light-gray">•</p>
-            <a className="gray green-hover" href="https://www.linkedin.com/in/ryschoi/">LinkedIn</a>
+            <ArrowLink href="https://www.linkedin.com/in/ryschoi/" className="gray green-hover">LinkedIn</ArrowLink>
             <p className="light-gray">•</p>
-            <a
-              className="gray green-hover"
-              href="/images/Rebecca_Choi_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ArrowLink href="/images/Rebecca_Choi_Resume.pdf" className="gray green-hover">
               Resume
-            </a>
+            </ArrowLink>
           </div>
         </div>
       </div>
