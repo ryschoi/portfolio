@@ -42,7 +42,7 @@ export default function TopBar() {
         <Link
           to="/"
           onClick={handleHomeClick}
-          className="font-medium text-[1.125rem] tracking-[-0.02em] no-underline md:w-[13.125rem] md:shrink-0"
+          className="font-medium text-[1.05rem] tracking-[-0.02em] no-underline md:w-[13.125rem] md:shrink-0"
         >
           Rebecca Choi
         </Link>

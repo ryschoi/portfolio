@@ -14,7 +14,6 @@ import About from "./about/about";
 import TopBar from "./top-bar";
 import Footer from "./footer";
 
-import Rockumentary from "./projects/rockumentary";
 import SnakebiteResponse from "./projects/snakebite-response";
 import SnakebiteData from "./projects/snakebite-data";
 import Cooper from "./projects/cooper";
@@ -60,7 +59,6 @@ function Layout() {
           <Route path="/snakebite-data" element={<SnakebiteData />} />
           <Route path="/cooper" element={<Cooper />} />
           <Route path="/open-forum" element={<OpenForum />} />
-          <Route path="/ali-hacks" element={<AliHacks />} />
           <Route path="/apple" element={<Apple />} />
         </Routes>
       </main>

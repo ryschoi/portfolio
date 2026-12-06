@@ -127,7 +127,7 @@
     },
     {
         "id": 13,
-        "active": true,
+        "active": false,
         "name": "ALI Hacks",
         "path": "/ali-hacks",
         "summary": "Internal portal design and sponsorship package for a Boston-based, student-led hackathon",
