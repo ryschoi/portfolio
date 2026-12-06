@@ -13,6 +13,16 @@ export type CraftItem = {
 
 export const craftItems: CraftItem[] = [
   {
+    src: "/images/work/calder/calder.png",
+    title: "Dissonant Harmony",
+    description: "A1 exhibition poster for Alexander Calder's \"Big Crinkly\"",
+  },
+  {
+    src: "/images/work/calder/calder.mov",
+    title: "Sculpture Reconstruction",
+    description: "Gif of Big Crinkly's pieces coming back together",
+  },
+  {
     src: "/images/work/rockumentary/rockumentary.png",
     title: "Rockumentary",
     description: "Berklee senior recital poster",

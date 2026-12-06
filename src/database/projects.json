@@ -145,7 +145,7 @@
     },
     {
         "id": 2,
-        "active": true,
+        "active": false,
         "name": "Dissonant Harmony",
         "path": "/dissonant-harmony",
         "summary": "Using type and form to convey \"dissonant harmony\" in Alexander Calder's \"Big Crinkly\"",

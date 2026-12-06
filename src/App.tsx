@@ -16,7 +16,6 @@ import Footer from "./footer";
 
 import Rockumentary from "./projects/rockumentary";
 import SnakebiteResponse from "./projects/snakebite-response";
-import DissonantHarmony from "./projects/dissonant-harmony";
 import SnakebiteData from "./projects/snakebite-data";
 import SchoolStairs from "./projects/school-stairs";
 import Radien from "./projects/radien";
@@ -29,7 +28,7 @@ import UnderConstruction from "./under-construction";
 import Apple from "./projects/apple";
 
 export default function App() {
-  // return <UnderConstruction />;
+  return <UnderConstruction />;
 
   return (
     <Router>
@@ -58,7 +57,6 @@ function Layout() {
           <Route path="/craft" element={<Craft />} />
           <Route path="/about" element={<About />} />
           <Route path="/snakebite-response" element={<SnakebiteResponse />} />
-          <Route path="/dissonant-harmony" element={<DissonantHarmony />} />
           <Route path="/snakebite-data" element={<SnakebiteData />} />
           <Route path="/cooper" element={<Cooper />} />
           <Route path="/open-forum" element={<OpenForum />} />

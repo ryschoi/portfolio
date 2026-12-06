@@ -374,10 +374,7 @@ export default function Cooper() {
             <p className="dark-gray">
               Throughout the project, we periodically checked in with
               Northeastern's co-op directors to make sure they'd be comfortable
-              with a site like Cooper existing.
-            </p>
-            <p className="dark-gray">
-              Their main concern was that negative reviews could damage the
+              with a site like Cooper existing. Their main concern was that negative reviews could damage the
               school's long-standing relationships with employers, since many
               co-op positions recur cycle after cycle.
             </p>
