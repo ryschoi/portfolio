@@ -17,18 +17,18 @@ import Footer from "./footer";
 import Rockumentary from "./projects/rockumentary";
 import SnakebiteResponse from "./projects/snakebite-response";
 import SnakebiteData from "./projects/snakebite-data";
-import SchoolStairs from "./projects/school-stairs";
-import Radien from "./projects/radien";
 import Cooper from "./projects/cooper";
 import OpenForum from "./projects/open-forum";
 import AliHacks from "./projects/ali-hacks";
-import BostonBeer from "./projects/bostonbeer";
-import PortfolioWebsite from "./projects/portfolio";
 import UnderConstruction from "./under-construction";
 import Apple from "./projects/apple";
 
+// The deployed site (a production build) shows the under-construction page; the
+// local dev server (`npm run dev`) shows the real site. Set to false to launch.
+const UNDER_CONSTRUCTION = import.meta.env.PROD;
+
 export default function App() {
-  return <UnderConstruction />;
+  if (UNDER_CONSTRUCTION) return <UnderConstruction />;
 
   return (
     <Router>
