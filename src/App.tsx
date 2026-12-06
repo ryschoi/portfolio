@@ -19,6 +19,7 @@ import SnakebiteData from "./projects/snakebite-data";
 import Cooper from "./projects/cooper";
 import OpenForum from "./projects/open-forum";
 import AliHacks from "./projects/ali-hacks";
+import PageTitle from "./page-title";
 import UnderConstruction from "./under-construction";
 import Apple from "./projects/apple";
 
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <Router>
       <ResetScroll />
+      <PageTitle />
       <Layout />
       <ScrollToTopButton />
     </Router>
