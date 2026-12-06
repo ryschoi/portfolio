@@ -1,10 +1,13 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "./database";
 
 // Site header: name (home link) and a subtitle on the left, page links on the right.
-// The subtitle is the tagline on the work page and "work/" + the project's name followed
+// The subtitle is the tagline on the work page and the project's name followed
 // by its year in gray on a project page.
 // On mobile the subtitle drops below the name/links row.
+const SHOW_DELAY_MS = 180; // pause before the header returns on scroll-up
+
 export default function TopBar() {
   const { pathname } = useLocation();
 
@@ -17,15 +20,34 @@ export default function TopBar() {
   };
 
   const isHome = pathname === "/";
+
+  // Every page: the header slides away when scrolling down and comes back as soon
+  // as you scroll up (or when you're at the top).
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 4) return; // ignore jitter
+      if (y > lastY && y > 80) {
+        clearTimeout(showTimer);
+        showTimer = undefined;
+        setHidden(true);
+      } else if (y <= lastY && showTimer === undefined) {
+        // Scrolling up: wait a beat before bringing the header back.
+        showTimer = setTimeout(() => { showTimer = undefined; setHidden(false); }, SHOW_DELAY_MS);
+      }
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(showTimer); window.removeEventListener("scroll", onScroll); setHidden(false); };
+  }, [pathname]);
   const project = projects.find((p) => p.path === pathname);
   const subtitle = isHome
     ? "Product designer building scalable systems and invisible interfaces"
     : project && (
         <>
-          <a href="/" className="gray no-underline hover:no-underline hover:font-medium">
-            <span className="gray font-normal">Work</span>
-          </a>
-          <span className="gray font-normal"> / </span>
           {project.name}
           <span className="gray ml-[0.25rem]">{project.year}</span>
         </>
@@ -37,7 +59,11 @@ export default function TopBar() {
   ];
 
   return (
-    <header className="flex flex-wrap md:flex-nowrap items-baseline justify-between gap-y-[0.75rem] pt-[1.875rem] md:mb-[2rem] mb-[2.5rem]">
+    <header
+      className={`flex flex-wrap md:flex-nowrap items-baseline justify-between gap-y-[0.75rem] pt-[1.875rem] md:mb-[0.5rem] mb-[1rem] ${
+        `sticky top-0 z-50 -mx-[4.3478%] px-[4.3478%] bg-[color-mix(in_srgb,var(--bg)_80%,transparent)] backdrop-blur-[20px] backdrop-saturate-[1.8] pb-[1.5rem] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-full opacity-0" : ""}`
+      }`}
+    >
       <div className="contents md:flex md:items-baseline">
         <Link
           to="/"
