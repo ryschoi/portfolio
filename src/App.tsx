@@ -58,7 +58,7 @@ function Layout() {
           <Route path="/craft" element={<Craft />} />
           <Route path="/about" element={<About />} />
           <Route path="/snakebite-response" element={<SnakebiteResponse />} />
-          <Route path="/snakebite-data" element={<SnakebiteData />} />
+          {/* <Route path="/snakebite-data" element={<SnakebiteData />} /> */}
           <Route path="/cooper" element={<Cooper />} />
           <Route path="/open-forum" element={<OpenForum />} />
           <Route path="/apple" element={<Apple />} />

@@ -57,7 +57,7 @@ export default function snakebiteResponse() {
                             <hr />
                             <div className="flex gap-[2rem]">
                                 <p className="w-1/2">Green background competes with focus on content</p>
-                                <p className="w-1/2">Use light background</p>
+                                <p className="w-1/2">Use neutral-colored background</p>
                             </div>
                             <hr />
                             <div className="flex gap-[2rem]">

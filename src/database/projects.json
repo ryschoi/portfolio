@@ -55,7 +55,7 @@
     },
     {
         "id": 7,
-        "active": true,
+        "active": false,
         "name": "Snakebite Data Story Poster",
         "path": "/snakebite-data",
         "summary": "Raising awareness about the link between climate and snakebite",
