@@ -61,9 +61,32 @@ export default function TopBar() {
   return (
     <header
       className={`flex flex-wrap md:flex-nowrap items-baseline justify-between gap-y-[0.75rem] pt-[1.875rem] md:mb-[0.5rem] mb-[1rem] ${
-        `sticky top-0 z-50 -mx-[4.3478%] px-[4.3478%] bg-[color-mix(in_srgb,var(--bg)_80%,transparent)] backdrop-blur-[20px] backdrop-saturate-[1.8] pb-[1.5rem] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-full opacity-0" : ""}`
+        `sticky top-0 z-50 -mx-[4.3478%] px-[4.3478%] pb-[1.5rem] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-full opacity-0" : ""}`
       }`}
     >
+      {/* Progressive blur: stacked blur layers, each masked to a band, so the blur fades
+          out smoothly with no visible edge. A page-colored tint fades out alongside it
+          so the dark text stays readable over dark images. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -bottom-[2rem] -z-10">
+        {[
+          [16, "black 0%, black 40%, transparent 60%"],
+          [8, "transparent 20%, black 40%, black 55%, transparent 75%"],
+          [4, "transparent 40%, black 60%, black 70%, transparent 88%"],
+          [1.5, "transparent 60%, black 78%, black 85%, transparent 100%"],
+        ].map(([blur, stops]) => (
+          <div
+            key={blur}
+            className="absolute inset-0"
+            style={{
+              backdropFilter: `blur(${blur}px)`,
+              WebkitBackdropFilter: `blur(${blur}px)`,
+              maskImage: `linear-gradient(to bottom, ${stops})`,
+              WebkitMaskImage: `linear-gradient(to bottom, ${stops})`,
+            }}
+          />
+        ))}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--bg)_80%,transparent)_0%,color-mix(in_srgb,var(--bg)_60%,transparent)_45%,color-mix(in_srgb,var(--bg)_20%,transparent)_75%,transparent_100%)]" />
+      </div>
       <div className="contents md:flex md:items-baseline">
         <Link
           to="/"
