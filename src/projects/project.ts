@@ -4,6 +4,8 @@ export type Project = {
     name: string;
     path: string;
     summary: string;
+    // what the project is and what I did, in about two sentences
+    twoLiner: string;
     type: string;
     team: string[];
     role: string;
