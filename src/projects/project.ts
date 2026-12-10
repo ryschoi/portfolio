@@ -7,6 +7,8 @@ export type Project = {
     type: string;
     team: string[];
     role: string;
+    // free-form "what it was and what I did", e.g. "Design Lead at Sandbox NU"
+    roleSummary: string;
     medium: string;
     tools: string;
     year: number;

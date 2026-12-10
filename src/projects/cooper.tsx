@@ -180,9 +180,20 @@ export default function Cooper() {
               underneath, styled like the Definitive / Just the data pair. Empty for now: put
               an image or video inside a box's div. -1.5rem keeps them 1rem under the video. */}
           <div className="w-slim grid grid-cols-1 md:grid-cols-2 gap-[1rem] mt-[-1.5rem]">
-            {["Review your co-op", "Read another"].map((caption) => (
+            {[
+              { caption: "Review your co-op", src: "/images/work/cooper/review.png" },
+              { caption: "Read another", src: "" },
+            ].map(({ caption, src }) => (
               <div key={caption} className="flex flex-col">
-                <div className="round img-bg relative w-full aspect-square overflow-hidden" />
+                <div className="round img-bg relative w-full aspect-square overflow-hidden flex items-center justify-center p-[1.5rem]">
+                  {src && (
+                    <img
+                      src={src}
+                      alt="Cooper's review form: the 'On the job' step with work model, hours per week, and company culture questions"
+                      className="w-full subtle-shadow round"
+                    />
+                  )}
+                </div>
                 <p className="sp gray mt-[0.6rem]">{caption}</p>
               </div>
             ))}
@@ -192,8 +203,7 @@ export default function Cooper() {
           <SectionHeader description={section("my-role").description} />
           <p className="dark-gray mt-[-1.5rem] w-slim">
             I led the design of Cooper, which involved _________. starting with
-            three design pillars I set to guide every decision we made. Here
-            they are, with the features that support each one.
+            three design pillars I set to guide every decision we made.
           </p>
           {PILLAR_LAYOUT === "rows" ? (
             // Numbered editorial rows: hairline between each, big serif title on the

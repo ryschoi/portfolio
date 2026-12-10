@@ -1,6 +1,18 @@
 import { Project } from "../projects/project";
 import ProcessBox from "./process";
+import CooperHero from "./cooper-hero";
 import { section } from "../projects/section";
+
+// "[year], [roleSummary]" when the project has a role summary; otherwise
+// "[year], [role] / [team]". Leaves out any part the project doesn't have.
+export function projectCredit(project: Project) {
+  const summary = project.roleSummary?.trim();
+  if (summary) return `${project.year}, ${summary}`;
+  const role = project.role.trim();
+  const team = project.team.map((t) => t.trim()).filter(Boolean).join(", ");
+  const who = [role, team].filter(Boolean).join(" / ");
+  return [project.year, who].filter(Boolean).join(", ");
+}
 
 export default function ProjectHeader({
   project,
@@ -9,6 +21,16 @@ export default function ProjectHeader({
   project: Project;
   sections: section[];
 }) {
+  // Cooper has its own full hero (artwork, title, headline and credit in one tile).
+  if (project.id === 5) {
+    return (
+      <div className="flex flex-col items-center mb-[6rem] w-full gap-[3rem]">
+        <CooperHero project={project} />
+        <hr className="w-full" />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col items-center mb-[6rem] w-full gap-[2rem]">
       {/* IMAGE */}
@@ -47,6 +69,7 @@ export default function ProjectHeader({
         <div className="flex flex-col gap-[0.75rem]">
           {/* <h3 className="tracking-[-0.3px]">{project.summary}</h3> */}
           <h3 className="tracking-[-0.3px]">{project.overview}</h3>
+          <p className="gray">{projectCredit(project)}</p>
           {project.id === 5 && (
             <h3>
               Made with{" "}
