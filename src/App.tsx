@@ -22,7 +22,7 @@ import AliHacks from "./projects/ali-hacks";
 import PageTitle from "./page-title";
 import UnderConstruction from "./under-construction";
 import Apple from "./projects/apple";
-import DigitalJournal from "./projects/digital-journal";
+import Ito from "./projects/ito";
 
 // The deployed site (a production build) shows the under-construction page; the
 // local dev server (`npm run dev`) shows the real site. Set to false to launch.
@@ -63,7 +63,7 @@ function Layout() {
           <Route path="/cooper" element={<Cooper />} />
           <Route path="/open-forum" element={<OpenForum />} />
           <Route path="/apple" element={<Apple />} />
-          <Route path="/digital-journal" element={<DigitalJournal />} />
+          <Route path="/ito" element={<Ito />} />
         </Routes>
       </main>
       <Footer compact={fitToWindow} />

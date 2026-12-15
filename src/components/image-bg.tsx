@@ -1,5 +1,6 @@
 import { Project } from "../projects/project";
 import Pill from "./pill";
+import ItoHome from "./ito-home";
 
 export default function ImageBG({ project, showTags = true }: { project: Project; showTags?: boolean }) {
     return (
@@ -33,8 +34,11 @@ export default function ImageBG({ project, showTags = true }: { project: Project
                         minus equal 1.5rem/2rem gaps top and bottom; if it's wider than the box, the sides crop. */}
                     <div className={project.id === 5
                         ? "w-full flex justify-center py-[1.5rem] md:py-[2rem] h-[calc(28.74rem_+_10vw)] md:h-[calc(36.95rem_+_6vw)]"
-                        : "my-[5vw] md:my-[3vw]"}>
-                        {project.id === 12 ? (
+                        : project.id === 17 ? "w-full" : "my-[5vw] md:my-[3vw]"}>
+                        {project.id === 17 ? (
+                            // ito: a phone with memories floating around it; sizes itself.
+                            <ItoHome />
+                        ) : project.id === 12 ? (
                             <video autoPlay loop playsInline muted src="images/work/open-forum/open-forum-video.mov"
                                 className="w-[14rem] md:w-[18rem] round-[3rem]" />
                         ) : project.id === 13 ? (
@@ -108,6 +112,28 @@ export default function ImageBG({ project, showTags = true }: { project: Project
                             <img src="/images/work/cooper/view review.png" alt="" className="w-[36vw] min-w-[22rem] subtle-shadow" />
                         </div>
                     </div>
+                </div>
+            )}
+
+            {/* ITO: two snippets of the app, each in a box the app's own board color (#141414),
+                so the recording's background runs straight into the box. Each recording is zoomed
+                in to 65% of the box's width and cropped to its height around `focus`; its edges fade out so where the app content is cut
+                off never shows as a line. */}
+            {project.id === 17 && (
+                <div className="work-img-group-col">
+                    {[
+                        // Songs page: the album stack, with the song's name and date above it.
+                        { src: "images/work/ito/songs", focus: "50% 62%", fade: "[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" },
+                        // Posts feed scrolling down its timeline: faded on all four sides, so posts drift
+                        // in and out instead of being cut off.
+                        { src: "images/work/ito/posts-scroll", focus: "50% 50%", fade: "[mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [mask-composite:intersect]" },
+                    ].map((clip) => (
+                        <div key={clip.src} className="zoom work-add-img-cont overflow-hidden h-[24rem] bg-[#141414] !flex-row justify-center">
+                            <video autoPlay loop playsInline muted src={`${clip.src}.mp4`} poster={`${clip.src}-poster.jpg`}
+                                className={`w-[65%] h-full object-cover ${clip.fade}`}
+                                style={{ objectPosition: clip.focus }} />
+                        </div>
+                    ))}
                 </div>
             )}
 

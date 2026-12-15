@@ -20,7 +20,9 @@ export default function FloatingNav({ sections }: { sections: section[] }) {
                     }
                 });
             },
-            { threshold: 0.3 }
+            // Active = the section crossing the middle of the screen. (A share-of-the-section
+            // threshold never fires for sections taller than a few screens, like pinned ones.)
+            { rootMargin: "-50% 0px -50% 0px" }
         );
 
         sections.forEach((section) => {

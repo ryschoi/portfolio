@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Project } from "../projects/project";
 import ProcessBox from "./process";
 import { section } from "../projects/section";
@@ -16,24 +17,32 @@ export function projectCredit(project: Project) {
 export default function ProjectHeader({
   project,
   sections,
+  hero,
 }: {
   project: Project;
   sections: section[];
+  // What goes in the image box instead of the frontImage, e.g. the same art as the
+  // project's home page card.
+  hero?: ReactNode;
 }) {
   return (
     <div className="flex flex-col items-center mb-[6rem] w-full gap-[2rem]">
       {/* IMAGE */}
-      <div className="round img-bg w-full flex align-center justify-center py-[3vw]">
-        <img
-          src={project.frontImage}
-          alt=""
-          className={
-            project.vertical === true
-              ? "w-[26rem] max-w-[85vw] subtle-shadow"
-              : "w-[44rem] max-w-[85vw] subtle-shadow"
-          }
-        />
-      </div>
+      {hero ? (
+        <div className="round img-bg w-full flex justify-center overflow-hidden">{hero}</div>
+      ) : (
+        <div className="round img-bg w-full flex align-center justify-center py-[3vw]">
+          <img
+            src={project.frontImage}
+            alt=""
+            className={
+              project.vertical === true
+                ? "w-[26rem] max-w-[85vw] subtle-shadow"
+                : "w-[44rem] max-w-[85vw] subtle-shadow"
+            }
+          />
+        </div>
+      )}
       {/* One centered column: the two-liner, then the year / role line and any extras. */}
       <div className="w-[min(40rem,85vw)] self-center flex flex-col gap-[0.75rem] mb-[3rem]">
         {/* <h3 className="tracking-[-0.3px]">{project.summary}</h3> */}

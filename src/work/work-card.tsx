@@ -15,7 +15,7 @@ export default function WorkCard({ project, showTags = true }: { project: Projec
                     <Link to={project.path} className="flex flex-col w-full">
                         <h3>{project.summary}</h3>
                     </Link>
-                    <p>{project.name}, {project.year}</p>
+                    <p className="text-[0.95rem] text-gray-500">{project.name}, {project.year}</p>
                 </div>
             </div>
         </div>

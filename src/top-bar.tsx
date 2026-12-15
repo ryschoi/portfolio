@@ -61,12 +61,15 @@ export default function TopBar() {
   return (
     <header
       className={`flex flex-wrap md:flex-nowrap items-baseline justify-between gap-y-[0.75rem] pt-[1.875rem] md:mb-[0.5rem] mb-[1rem] ${
-        `sticky top-0 z-50 -mx-[4.3478%] px-[4.3478%] pb-[1.5rem] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-full opacity-0" : ""}`
+        `sticky top-0 z-50 -mx-[4.3478%] px-[4.3478%] pb-[1.5rem] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-[calc(100%_+_2rem)]" : ""}`
       }`}
     >
       {/* Progressive blur: stacked blur layers, each masked to a band, so the blur fades
           out smoothly with no visible edge. A page-colored tint fades out alongside it
-          so the dark text stays readable over dark images. */}
+          so the dark text stays readable over dark images.
+          The header only slides (no opacity fade): while an ancestor's opacity is below 1,
+          backdrop-filter renders nothing, so the blur would pop in after the text. It slides
+          an extra 2rem to clear the blur's overhang below the header. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -bottom-[2rem] -z-10">
         {[
           [16, "black 0%, black 40%, transparent 60%"],
