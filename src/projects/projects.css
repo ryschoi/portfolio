@@ -142,7 +142,33 @@
     }
 }
 
+/* Two near-identical images in one spot (like two screens in the same phone): the
+   bottom one stays put and only the top one fades in and out over it, so nothing shared
+   between them dips mid-fade. Each image holds for 3s and each fade takes 1s. */
+.fade-over {
+    animation: fade-over 8s ease-in-out infinite;
+}
+
+@keyframes fade-over {
+    0%, 37.5% {
+        opacity: 0;
+    }
+    50%, 87.5% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-over {
+        animation: none;
+    }
+}
+
 /* Pause button for a crossfade box: freezes every slide where it is. */
+.crossfade-paused .fade-over,
 .crossfade-paused .crossfade,
 .crossfade-paused .crossfade-caption {
     animation-play-state: paused;
@@ -217,4 +243,23 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise { animation: none; }
+}
+
+/* ito: every phone on the case study is the height of the How it works phone, which fills
+   its pinned box: 80vh, less that box's 1.5rem padding top and bottom. On smaller screens
+   the pinned walkthrough also stacks its caption under the phone, so phones are shorter
+   there. Set on the page root (ito.tsx); .ito-phone gives a phone that height. */
+.ito-page {
+    --ito-phone-h: min(calc(100svh - 24rem), 110vw);
+}
+
+@media (min-width: 64rem) {
+    .ito-page {
+        --ito-phone-h: calc(80vh - 3rem);
+    }
+}
+
+.ito-phone {
+    height: var(--ito-phone-h);
+    width: auto;
 }

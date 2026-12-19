@@ -4,7 +4,7 @@ import ProjectHeader from "../components/project-header";
 import SectionHeader from "../components/section-header";
 import { Project } from "./project";
 import { section } from "./section";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 import Collapsible from "../components/collapsible";
 import { useScrollTheme } from "../components/useScrollTheme";
 import { useRef } from 'react'
@@ -32,7 +32,7 @@ export default function SnakebiteData() {
                     <p className="mt-no-optional w-slim dark-gray">I got data sets for various climate conditions from Our World in Data. In Excel, I cleaned them up so I could work with them in one workbook, and then created initial visualizations that I later moved to Illustrator.</p>
                 </div>
 
-                <FloatingNav sections={sections} />
+                <ProgressRail sections={sections} />
 
                 {/* DATA VISUALIZATION */}
                 <div className="section self-center" id="data-visualization">

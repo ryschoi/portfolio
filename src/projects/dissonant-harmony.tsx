@@ -6,7 +6,7 @@ import { projects } from "../database";
 import { Project } from "./project";
 import "./projects.css";
 import { section } from "./section";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 
 export default function DissonantHarmony() {
     const thisProject = projects.find(p => p.path === "/dissonant-harmony");
@@ -22,7 +22,7 @@ export default function DissonantHarmony() {
     return (
         <div className="project-content">
             <ProjectHeader project={thisProject as Project} sections={sections} />
-            <FloatingNav sections={sections} />
+            <ProgressRail sections={sections} />
             <div className="project-content-rest">
                 <div id="concept">
                     <SectionHeader title={sections[0].header} description={sections[0].description} optional={sections[0].optional} />

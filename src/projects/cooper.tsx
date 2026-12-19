@@ -5,7 +5,7 @@ import ProjectHeader from "../components/project-header";
 import { Project } from "./project";
 import { section } from "./section";
 import SectionHeader from "../components/section-header";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 import Pill from "../components/pill";
 import MessageFlood from "../components/message-flood";
 import CrossfadePauseButton from "../components/crossfade-pause-button";
@@ -112,7 +112,7 @@ export default function Cooper() {
   return (
     <div className="project-content">
       <ProjectHeader project={thisProject as Project} sections={sections} />
-      <FloatingNav sections={sections} />
+      <ProgressRail sections={sections} />
       <div className="project-content-rest">
         {/* INTRO */}
         <div id="overview" className="section">

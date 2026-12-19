@@ -4,7 +4,7 @@ import ProjectHeader from "../components/project-header";
 import { Project } from "./project";
 import SectionHeader from "../components/section-header";
 import { section } from "./section";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 import Collapsible from "../components/collapsible";
 import Pill from "../components/pill";
 
@@ -21,7 +21,7 @@ export default function OpenForum() {
         <div className="project-content">
             <ProjectHeader project={thisProject as Project} sections={sections} />
             <div className="project-content-rest">
-                <FloatingNav sections={sections} />
+                <ProgressRail sections={sections} />
 
                 {/* RESEARCH */}
                 <div id="research" className="section">

@@ -4,7 +4,7 @@ import ProjectHeader from "../components/project-header";
 import { Project } from "./project";
 import SectionHeader from "../components/section-header";
 import { section } from "./section";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 import { useScrollTheme } from "../components/useScrollTheme";
 import { useRef } from 'react'
 
@@ -26,7 +26,7 @@ export default function snakebiteResponse() {
     return (
         <div className="project-content">
             <ProjectHeader project={thisProject as Project} sections={sections} />
-            <FloatingNav sections={sections} />
+            <ProgressRail sections={sections} />
             <div className="project-content-rest">
                 <div className="section" id="research">
                     <SectionHeader title={sections[0].header} description={sections[0].description} />

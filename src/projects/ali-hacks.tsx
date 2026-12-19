@@ -4,7 +4,7 @@ import ProjectHeader from "../components/project-header";
 import SectionHeader from "../components/section-header";
 import { Project } from "./project";
 import { section } from "./section";
-import FloatingNav from "../components/floating-nav";
+import ProgressRail from "../components/progress-rail";
 
 export default function AliHacks() {
     const thisProject = projects.find(p => p.path === "/ali-hacks");
@@ -15,7 +15,7 @@ export default function AliHacks() {
     return (
         <div className="project-content">
             <ProjectHeader project={thisProject as Project} sections={sections} />
-            <FloatingNav sections={sections} />
+            <ProgressRail sections={sections} />
             <div className="project-content-rest">
                 <div className="section self-center" id="internal-portal">
                     <SectionHeader title={sections[0].header} description={sections[0].description} optional={sections[0].optional} />

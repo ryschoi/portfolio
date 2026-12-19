@@ -73,11 +73,13 @@ export default function IPhone({
   poster,
   sound,
   className = "",
-}: PhoneMedia & { className?: string }) {
+  style,
+}: PhoneMedia & { className?: string; style?: React.CSSProperties }) {
   const isVideo = src && /\.(mov|mp4|webm)$/i.test(src);
   return (
     <div
       className={`relative aspect-[1260/2576] drop-shadow-[0_1.5rem_2rem_rgba(0,0,0,0.18)] ${className}`}
+      style={style}
     >
       <div
         className="absolute overflow-hidden bg-[#e4e4e2]"
