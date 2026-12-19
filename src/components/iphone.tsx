@@ -8,8 +8,57 @@
 // muted on a loop) or an image. iPhone 17 Pro screen recordings (1206×2622) are the same
 // shape as the screen, so they fill it without cropping.
 
-// `poster` is a still shown while a recording loads.
-export type PhoneMedia = { src?: string; alt?: string; poster?: string };
+import { useEffect, useRef, useState } from "react";
+
+// `poster` is a still shown while a recording loads. `sound` gives a recording a button to
+// unmute it (it still starts muted, since browsers block autoplay with sound).
+export type PhoneMedia = { src?: string; alt?: string; poster?: string; sound?: boolean };
+
+// A recording that only plays while it's on screen, so a page of them doesn't load and run
+// all at once.
+function ScreenVideo({ src, poster, sound }: { src: string; poster?: string; sound?: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <>
+      <video
+        ref={ref}
+        loop
+        muted={muted}
+        playsInline
+        preload="none"
+        src={src}
+        poster={poster}
+        className="w-full h-full object-cover"
+      />
+      {sound && (
+        <button
+          type="button"
+          onClick={() => setMuted((m) => !m)}
+          aria-pressed={!muted}
+          className="absolute bottom-[6%] left-1/2 -translate-x-1/2 px-[0.8rem] py-[0.35rem] rounded-full bg-black/60 text-white text-[0.75rem] backdrop-blur cursor-pointer whitespace-nowrap"
+        >
+          {muted ? "Tap for sound" : "Mute"}
+        </button>
+      )}
+    </>
+  );
+}
 
 const BEZEL = "/images/work/ito/iphone-bezel.png";
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
@@ -22,6 +71,7 @@ export default function IPhone({
   src,
   alt,
   poster,
+  sound,
   className = "",
 }: PhoneMedia & { className?: string }) {
   const isVideo = src && /\.(mov|mp4|webm)$/i.test(src);
@@ -42,7 +92,7 @@ export default function IPhone({
       >
         {src &&
           (isVideo ? (
-            <video autoPlay loop muted playsInline src={src} poster={poster} className="w-full h-full object-cover" />
+            <ScreenVideo src={src} poster={poster} sound={sound} />
           ) : (
             <img src={src} alt={alt ?? ""} className="w-full h-full object-cover" />
           ))}

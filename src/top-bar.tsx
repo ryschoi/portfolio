@@ -24,11 +24,16 @@ export default function TopBar() {
   // Every page: the header slides away when scrolling down and comes back as soon
   // as you scroll up (or when you're at the top).
   const [hidden, setHidden] = useState(false);
+  // At the very top nothing sits under the header, so the fade stays off; otherwise its
+  // tail would tint the top edge of the first project.
+  const [atTop, setAtTop] = useState(true);
   useEffect(() => {
     let lastY = window.scrollY;
+    setAtTop(lastY <= 0);
     let showTimer: ReturnType<typeof setTimeout> | undefined;
     const onScroll = () => {
       const y = window.scrollY;
+      setAtTop(y <= 0);
       if (Math.abs(y - lastY) < 4) return; // ignore jitter
       if (y > lastY && y > 80) {
         clearTimeout(showTimer);
@@ -70,7 +75,7 @@ export default function TopBar() {
           The header only slides (no opacity fade): while an ancestor's opacity is below 1,
           backdrop-filter renders nothing, so the blur would pop in after the text. It slides
           an extra 2rem to clear the blur's overhang below the header. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -bottom-[2rem] -z-10">
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 -bottom-[2rem] -z-10 transition-opacity duration-300 ${atTop ? "opacity-0" : ""}`}>
         {[
           [16, "black 0%, black 40%, transparent 60%"],
           [8, "transparent 20%, black 40%, black 55%, transparent 75%"],
